@@ -1,0 +1,50 @@
+================ CASO 1: 300 secuencias x 1000 bases ================
+=== K-mers | 300 sequences x 1000 bases ===
+
+--- k = 4 (4^4 = 256 k-mers) ---
+Original Python (k=4)              0.126 s
+NumPy vectorizado CPU (k=4)        0.105 s
+
+--- k = 6 (4^6 = 4096 k-mers) ---
+Original Python (k=6)              0.172 s
+NumPy vectorizado CPU (k=6)        0.004 s
+CuPy GPU k=4 (CON copia):    0.636 ms | (SIN copia):    0.422 ms | Verificación OK
+CuPy GPU k=6 (CON copia):    1.202 ms | (SIN copia):    0.526 ms | Verificación OK
+
+PyTorch 2.9.0+cu128 | GPU: NVIDIA GeForce RTX 2080 Ti
+PyTorch GPU k=4 (CON copia):    0.675 ms | (SIN copia):    0.422 ms | Verificación OK
+PyTorch GPU k=6 (CON copia):    1.510 ms | (SIN copia):    0.599 ms | Verificación OK
+
+================ CASO 2: 3000 secuencias x 1000 bases ================
+=== K-mers | 3000 sequences x 1000 bases ===
+
+--- k = 4 (4^4 = 256 k-mers) ---
+Original Python (k=4): omitido por tamaño
+NumPy vectorizado CPU (k=4)        0.027 s
+
+--- k = 6 (4^6 = 4096 k-mers) ---
+Original Python (k=6): omitido por tamaño
+NumPy vectorizado CPU (k=6)        0.044 s
+CuPy GPU k=4 (CON copia):    2.791 ms | (SIN copia):    1.686 ms | Verificación OK
+CuPy GPU k=6 (CON copia):   14.016 ms | (SIN copia):    2.864 ms | Verificación OK
+
+PyTorch 2.9.0+cu128 | GPU: NVIDIA GeForce RTX 2080 Ti
+PyTorch GPU k=4 (CON copia):    2.407 ms | (SIN copia):    1.634 ms | Verificación OK
+PyTorch GPU k=6 (CON copia):   10.778 ms | (SIN copia):    3.507 ms | Verificación OK
+
+================ CASO 3: 300 secuencias x 10000 bases ================
+=== K-mers | 300 sequences x 10000 bases ===
+
+--- k = 4 (4^4 = 256 k-mers) ---
+Original Python (k=4): omitido por tamaño
+NumPy vectorizado CPU (k=4)        0.026 s
+
+--- k = 6 (4^6 = 4096 k-mers) ---
+Original Python (k=6): omitido por tamaño
+NumPy vectorizado CPU (k=6)        0.029 s
+CuPy GPU k=4 (CON copia):    2.129 ms | (SIN copia):    1.682 ms | Verificación OK
+CuPy GPU k=6 (CON copia):    3.010 ms | (SIN copia):    2.142 ms | Verificación OK
+
+PyTorch 2.9.0+cu128 | GPU: NVIDIA GeForce RTX 2080 Ti
+PyTorch GPU k=4 (CON copia):    2.019 ms | (SIN copia):    1.641 ms | Verificación OK
+PyTorch GPU k=6 (CON copia):    3.303 ms | (SIN copia):    2.376 ms | Verificación OK
