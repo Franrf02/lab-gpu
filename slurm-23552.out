@@ -1,0 +1,27 @@
+================ CASO 1: 300 secuencias x 1000 bases ================
+300 sequences x 1000 bases -> 44,850 pairs
+Hamming original (CPU)         4.096 s
+Hamming NumPy BLAS (CPU)       0.219 s
+CuPy GPU CON copia:          0.501 ms
+CuPy GPU SIN copia:          0.285 ms
+Verificación CuPy OK | Ejemplo D[0, 1] = 737
+PyTorch 2.9.0+cu128 | GPU: NVIDIA GeForce RTX 2080 Ti
+PyTorch GPU CON copia:       0.460 ms
+PyTorch GPU SIN copia:       0.269 ms
+Verificación PyTorch OK | Ejemplo D[0, 1] = 737
+double free or corruption (!prev)
+/var/spool/slurmd/job23552/slurm_script: line 16: 2957411 Aborted                 (core dumped) ipython hamming-gpu-alumno14.ipynb 300 1000
+
+================ CASO 2: 1000 secuencias x 10000 bases ================
+1000 sequences x 10000 bases -> 499,500 pairs
+Hamming original (CPU): omitido por tamaño (tardaría ~14 min en 1000x10000)
+Hamming NumPy BLAS (CPU)       0.134 s
+CuPy GPU CON copia:         12.784 ms
+CuPy GPU SIN copia:         10.824 ms
+Verificación CuPy OK | Ejemplo D[0, 1] = 7534
+PyTorch 2.9.0+cu128 | GPU: NVIDIA GeForce RTX 2080 Ti
+PyTorch GPU CON copia:       9.438 ms
+PyTorch GPU SIN copia:       8.358 ms
+Verificación PyTorch OK | Ejemplo D[0, 1] = 7534
+double free or corruption (!prev)
+/var/spool/slurmd/job23552/slurm_script: line 20: 2957471 Aborted                 (core dumped) ipython hamming-gpu-alumno14.ipynb 1000 10000

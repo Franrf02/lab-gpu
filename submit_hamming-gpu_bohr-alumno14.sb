@@ -1,0 +1,21 @@
+#!/bin/bash
+#
+#SBATCH -p hpc-bio-bohr-excl
+#SBATCH --chdir=/home/alumno14/lab-gpu
+#SBATCH -J lab6-hamming
+#SBATCH --ntasks=1
+
+ulimit -c 0
+module load anaconda/2025.06
+
+NVIDIA_LIBS=$(python -c "import os, glob, site; sp=site.getsitepackages()[0]; print(':'.join(glob.glob(os.path.join(sp, 'nvidia', '*', 'lib'))))")
+export LD_LIBRARY_PATH="${NVIDIA_LIBS}:/usr/local/cuda/lib64:${LD_LIBRARY_PATH}"
+
+echo "================ CASO 1: 300 secuencias x 1000 bases ================"
+ipython hamming-gpu-alumno14.ipynb 300 1000
+
+echo ""
+echo "================ CASO 2: 1000 secuencias x 10000 bases ================"
+ipython hamming-gpu-alumno14.ipynb 1000 10000
+
+module unload anaconda/2025.06
